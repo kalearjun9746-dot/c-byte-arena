@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>C-BYTE ARENA — C Programming Live MCQ Quiz (COCSIT)</title>
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM & TOKENS (ZERO EXTERNAL CDN DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --bg-0: #050811;
+      --bg-1: #0b1120;
+      --bg-2: #111a2e;
+      --card: rgba(15, 23, 42, 0.88);
+      --card-solid: #0f172a;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+      --cyan: #38bdf8;
+      --cyan-bright: #00e5ff;
+      --indigo: #818cf8;
+      --emerald: #10b981;
+      --amber: #fbbf24;
+      --rose: #f43f5e;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.13), transparent 44%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 48%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+    }
+
+    .container-narrow {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+
+    /* =========================================================================
+       SURFACES, BADGES & BUTTONS
+       ========================================================================= */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.75);
+    }
+
+    .panel-glow {
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 44px -14px rgba(14, 165, 233, 0.25);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-dim);
+    }
+
+    .pill-cyan {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+    }
+
+    .pill-emerald {
+      border-color: rgba(16, 185, 129, 0.42);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .pill-amber {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+    }
+
+    .pill-rose {
+      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.65);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.55);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #10b981, #14b8a6);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      color: #fff;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.85);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.8);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus {
+      border-color: var(--cyan);
+    }
+
+    /* =========================================================================
+       TOP BRAND HEADER (SHARED FOR HOST & STUDENT WITH ROLE ISOLATION)
+       ========================================================================= */
+    .top-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 12, 24, 0.88);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .top-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .college-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #fff;
+    }
+
+    .presenter-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-top: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .insta-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      background: rgba(236, 72, 153, 0.1);
+      font-size: 12px;
+      font-weight: 700;
+      color: #f9a8d4;
+    }
+
+    /* =========================================================================
+       HOST LAYOUT: LOBBY + QR + CONTROLS + PODIUM + 100-STUDENT LEADERBOARD
+       ========================================================================= */
+    .host-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .host-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .host-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .host-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .podium-card {
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+      position: relative;
+    }
+
+    .podium-1 {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.16), rgba(15, 23, 42, 0.88));
+    }
+
+    .podium-2 {
+      border-color: rgba(203, 213, 225, 0.45);
+      background: linear-gradient(160deg, rgba(203, 213, 225, 0.12), rgba(15, 23, 42, 0.88));
+    }
+
+    .podium-3 {
+      border-color: rgba(217, 119, 6, 0.45);
+      background: linear-gradient(160deg, rgba(217, 119, 6, 0.12), rgba(15, 23, 42, 0.88));
+    }
+
+    .leaderboard-wrap {
+      max-height: 540px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.55);
+    }
+
+    table.lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.lb-table th {
+      position: sticky;
+      top: 0;
+      background: #0b1324;
+      color: var(--text-dim);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+
+    table.lb-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+      vertical-align: middle;
+    }
+
+    table.lb-table tr.flagged-row {
+      background: rgba(244, 63, 94, 0.09);
+    }
+
+    table.lb-table tr.me-row {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    /* =========================================================================
+       STUDENT ISOLATED QUIZ ROOM STYLES
+       ========================================================================= */
+    .student-creator-highlight {
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.14));
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px -12px rgba(251, 191, 36, 0.35);
+    }
+
+    .student-creator-highlight .creator-banner-text {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #fde047;
+      text-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+    }
+
+    .anticheat-banner {
+      border: 1px solid rgba(244, 63, 94, 0.65);
+      background: rgba(159, 18, 57, 0.25);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: #fecdd3;
+      font-size: 12px;
+    }
+
+    .code-snippet {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(14, 165, 233, 0.14);
+    }
+
+    .option-btn.selected {
+      border-color: var(--cyan-bright);
+      background: rgba(14, 165, 233, 0.24);
+      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.35);
+    }
+
+    .option-btn.correct {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.22);
+      color: #fecdd3;
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATION & FATAL ERROR BANNER
+       ========================================================================= */
+    .toast-stack {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast.error {
+      border-color: rgba(244, 63, 94, 0.65);
+      background: rgba(69, 10, 25, 0.96);
+      color: #fecdd3;
+    }
+
+    .toast.success {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(6, 56, 43, 0.96);
+      color: #a7f3d0;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       TOP HEADER: COLLEGE BRANDING, PRESENTER CREDIT & INSTAGRAM HANDLE
+       ======================================================================= -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand-mark">
+        <div class="brand-logo">C//</div>
+        <div>
+          <div class="college-title" id="headerCollegeTitle">College of Computer Science Information Technology</div>
+          <div class="presenter-line" id="headerPresenterLine">Presented and Created by Arjun Ramesh Kale • C-BYTE ARENA (100 Seats)</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span id="syncModePill" class="pill pill-cyan font-mono">SYNC: LOADING</span>
+        <div class="insta-box">
+          <span>IG:</span>
+          <span id="instaHandleDisplay" class="font-mono">@arjux.exe</span>
+          <button type="button" id="instaEditBtn" class="btn btn-ghost btn-sm" onclick="editInstagramHandle()">Edit</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       VIEW 1: STRICT HOST MODE (DEFAULT WHEN NOT ?role=student)
+       ======================================================================= -->
+  <main id="hostView" class="container hidden">
+    <div class="host-grid">
+      <!-- LEFT COLUMN: 100-SEAT ROOM LOBBY + OFFLINE-SAFE QR + STUDENT LINK -->
+      <aside class="space-y-4" style="display:flex;flex-direction:column;gap:16px;">
+        <section class="panel panel-glow" style="padding:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <span class="pill pill-emerald">HOST CONTROL ROOM</span>
+            <span id="roomStatusPill" class="pill pill-amber font-mono">LOBBY</span>
+          </div>
+
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;">
+            <div>
+              <div style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;">Room Code</div>
+              <div id="hostRoomCode" class="font-mono" style="font-size:24px;font-weight:900;color:var(--cyan-bright);">COCSIT-C20</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;">Capacity</div>
+              <div id="hostSeatCounter" class="font-mono" style="font-size:18px;font-weight:800;color:#fff;">0 / 100</div>
+            </div>
+          </div>
+
+          <!-- Pure-JS Offline-Safe QR Code -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:14px;background:rgba(2,6,23,0.65);border:1px solid var(--border);">
+            <div class="qr-box">
+              <canvas id="qrCanvas" width="184" height="184"></canvas>
+            </div>
+            <div style="font-size:11px;color:var(--text-dim);text-align:center;">
+              Scan QR or open dedicated Student Quiz Link on mobile devices
+            </div>
+          </div>
+
+          <!-- Dedicated Student Link (?role=student&room=CODE) -->
+          <div style="margin-top:12px;">
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:5px;">
+              Dedicated Student Quiz &amp; Live Leaderboard Link
+            </label>
+            <div style="display:flex;gap:6px;">
+              <input id="studentJoinUrlInput" type="text" class="input font-mono" style="font-size:11px;" readonly />
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyStudentLink()">Copy</button>
+            </div>
+          </div>
+
+          <!-- Optional Reachable Base URL Override (LAN IP / HTTPS for Multi-Phone QR) -->
+          <div style="margin-top:12px;">
+            <label for="baseUrlOverrideInput" style="display:block;font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:5px;">
+              Reachable Base URL for Phones (Optional LAN IP or HTTPS)
+            </label>
+            <input
+              id="baseUrlOverrideInput"
+              type="text"
+              class="input font-mono"
+              style="font-size:11px;"
+              placeholder="e.g. http://192.168.1.25:5500/c_byte_arena.html"
+              oninput="updateBaseUrlOverride(this.value)"
+            />
+            <div id="qrReachabilityHint" style="margin-top:6px;font-size:11px;color:var(--amber);line-height:1.35;"></div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="openStudentRoomTab()">
+              Open Student View ↗
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="newRoomCode()">
+              New Room Code
+            </button>
+          </div>
+        </section>
+
+        <!-- Cloud Sync Configuration Helper Card -->
+        <section class="panel" style="padding:14px 16px;">
+          <div style="font-size:12px;font-weight:800;color:var(--cyan);margin-bottom:6px;">
+            100-Device Live Sync Configuration
+          </div>
+          <p style="font-size:11.5px;color:var(--text-dim);line-height:1.45;">
+            Same-browser tabs sync automatically via <span class="font-mono">BroadcastChannel</span> + <span class="font-mono">localStorage</span>.
+            For 100 separate classroom phones over Wi-Fi/Internet, set <span class="font-mono">EDITABLE_CONFIG.firebaseDbUrl</span> (e.g. <span class="font-mono">https://...firebaseio.com</span>) or <span class="font-mono">cloudSyncUrl</span> in code.
+          </p>
+        </section>
+      </aside>
+
+      <!-- RIGHT COLUMN: HOST CONTROLS + LIVE TOP 3 PODIUM + 100-STUDENT LEADERBOARD -->
+      <section class="space-y-4" style="display:flex;flex-direction:column;gap:16px;">
+        <!-- Host Command Bar -->
+        <div class="panel panel-glow" style="padding:16px 18px;">
+          <div class="host-controls-bar">
+            <div>
+              <div style="font-size:16px;font-weight:900;color:#fff;">Classroom Live Quiz Controls</div>
+              <div style="font-size:12px;color:var(--text-dim);">20 Basic C Programming MCQs • Accuracy + Speed Efficiency • Anti-Cheat Live Monitor</div>
+            </div>
+
+            <div class="host-btn-group">
+              <button type="button" id="btnStartQuiz" class="btn btn-emerald" onclick="hostStartQuiz()">
+                ▶ Start Quiz for All 100 Seats
+              </button>
+              <button type="button" id="btnEndQuiz" class="btn btn-amber" onclick="hostEndQuiz()">
+                ■ End Quiz / Finalize
+              </button>
+              <button type="button" id="btnSim15" class="btn btn-ghost" onclick="simulateStudents(15)">
+                + Simulate 15 Students
+              </button>
+              <button type="button" id="btnResetRoom" class="btn btn-rose" onclick="hostResetRoom()">
+                ↺ Reset Room
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Top 3 Podium (1st, 2nd, 3rd) -->
+        <div class="panel" style="padding:16px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div style="font-size:15px;font-weight:900;color:#fff;">🏆 Live Top 3 Podium</div>
+            <div style="font-size:12px;color:var(--text-dim);">Ranked by Total Score (Accuracy + Speed Bonus)</div>
+          </div>
+          <div id="podiumContainer" class="podium-grid"></div>
+        </div>
+
+        <!-- Full 100-Student Live Leaderboard & Anti-Cheat Alerts -->
+        <div class="panel" style="padding:16px 18px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+            <div>
+              <div style="font-size:15px;font-weight:900;color:#fff;">
+                Live 100-Student Leaderboard (<span id="leaderboardCountLabel" class="font-mono" style="color:var(--cyan);">0</span>)
+              </div>
+              <div style="font-size:11.5px;color:var(--text-dim);">Updates in real time as students answer questions or trigger anti-cheat alerts</div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input
+                id="studentSearchInput"
+                type="text"
+                class="input"
+                style="width:190px;padding:7px 11px;font-size:12px;"
+                placeholder="Search name or roll..."
+                oninput="renderHostLeaderboard()"
+              />
+              <button type="button" id="btnFilterFlagged" class="btn btn-ghost btn-sm" onclick="toggleFlaggedFilter()">
+                Flagged Only: OFF
+              </button>
+            </div>
+          </div>
+
+          <div class="leaderboard-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Student / Roll</th>
+                  <th>Progress</th>
+                  <th>Accuracy</th>
+                  <th>Speed Eff.</th>
+                  <th>Score</th>
+                  <th>Anti-Cheat Status</th>
+                </tr>
+              </thead>
+              <tbody id="hostLeaderboardBody">
+                <tr>
+                  <td colspan="7" style="text-align:center;padding:24px;color:var(--text-dim);">
+                    Waiting for students to join via QR code or Student Link...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       VIEW 2: STRICT STUDENT QUIZ ROOM (?role=student or ?join=ROOM)
+       NO HOST CONTROLS, NO ROOM RESET/START/END, NO EDITING CLUTTER
+       ======================================================================= -->
+  <main id="studentView" class="container-narrow hidden">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Highlighted Creator & College Banner inside Student Room -->
+      <div class="student-creator-highlight">
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#bae6fd;">
+          College of Computer Science Information Technology
+        </div>
+        <div id="studentCreatorHighlightText" class="creator-banner-text" style="margin-top:3px;">
+          Presented and created by Arjun Ramesh Kale
+        </div>
+        <div style="margin-top:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:11px;color:#e2e8f0;">
+          <span class="font-mono">ROOM: <strong id="studentRoomBadge" style="color:var(--cyan-bright);">COCSIT-C20</strong></span>
+          <span>•</span>
+          <span>IG: <strong id="studentInstaBadge" style="color:#f9a8d4;">@arjux.exe</strong></span>
+          <span>•</span>
+          <span id="studentQuizPhaseText" style="color:#6ee7b7;font-weight:700;">WAITING FOR HOST</span>
+        </div>
+      </div>
+
+      <!-- Anti-Cheating Live Alert Box for Student -->
+      <div id="studentAntiCheatBox" class="anticheat-banner hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="pill pill-rose font-mono">🚨 ANTI-CHEAT RED ALERT</span>
+          <span id="studentAlertCountText" class="font-mono" style="font-weight:800;">Alerts: 0</span>
+        </div>
+        <div id="studentLatestAlertReason" style="margin-top:6px;font-weight:700;color:#fff;"></div>
+        <div style="margin-top:3px;font-size:11px;color:#fda4af;">
+          Stay on this quiz screen. Every tab switch, app switch / circle-to-search focus loss, or copy attempt is logged to the live leaderboard.
+        </div>
+      </div>
+
+      <!-- Student Join / Rejoin Card -->
+      <section id="studentJoinCard" class="panel panel-glow" style="padding:18px;">
+        <div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;">Join Student Quiz Room</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px;">
+          Enter your Name and Roll / Seat Number to join up to 100 live players and answer 20 C programming MCQs.
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 140px;gap:10px;margin-bottom:12px;">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:4px;">Student Full Name *</label>
+            <input id="studentNameInput" type="text" class="input" placeholder="e.g. Rohan Deshmukh" maxlength="40" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:4px;">Roll / Seat No.</label>
+            <input id="studentRollInput" type="text" class="input font-mono" placeholder="e.g. BCA-01" maxlength="16" />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="studentJoinRoom()">
+          Enter Quiz Room →
+        </button>
+      </section>
+
+      <!-- Student Active Workspace (Tabs: Quiz Questions vs Live Leaderboard) -->
+      <section id="studentWorkspace" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Student Mini Stats & Mode Switcher (ONLY Quiz + Live Leaderboard) -->
+        <div class="panel" style="padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+            <div>
+              <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Student</div>
+              <div id="studentActiveIdentity" style="font-size:13px;font-weight:800;color:#fff;">—</div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Score</div>
+              <div id="studentScoreStat" class="font-mono" style="font-size:14px;font-weight:900;color:var(--cyan-bright);">0</div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Rank</div>
+              <div id="studentRankStat" class="font-mono" style="font-size:14px;font-weight:900;color:var(--amber);">#—</div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Solved</div>
+              <div id="studentProgressStat" class="font-mono" style="font-size:14px;font-weight:800;color:var(--emerald);">0/20</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="tabBtnQuiz" class="btn btn-primary btn-sm" onclick="switchStudentTab('quiz')">
+              MCQ Quiz (20)
+            </button>
+            <button type="button" id="tabBtnLeaderboard" class="btn btn-ghost btn-sm" onclick="switchStudentTab('leaderboard')">
+              Live Leaderboard
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW A: 20 C PROGRAMMING MCQS -->
+        <div id="studentQuizPane" class="panel panel-glow" style="padding:18px;">
+          <!-- Waiting / Completed Status Notice -->
+          <div id="studentWaitingNotice" class="hidden" style="padding:14px;border-radius:12px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);margin-bottom:14px;font-size:12.5px;color:#fde68a;">
+            ⏳ <strong>Lobby Mode:</strong> You are registered in the room! The host hasn't clicked "Start Quiz" yet—you can still practice answering or wait for the live race start.
+          </div>
+
+          <!-- Active Question Card -->
+          <div id="questionCard">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span id="qCounterBadge" class="pill pill-cyan font-mono">QUESTION 1 / 20</span>
+              <span id="qTimerBadge" class="pill pill-emerald font-mono">TIME: 0.0s</span>
+            </div>
+
+            <h2 id="qPromptText" style="font-size:16px;font-weight:800;color:#fff;line-height:1.4;"></h2>
+            <pre id="qCodeBlock" class="code-snippet hidden"></pre>
+
+            <div id="qOptionsList" style="display:flex;flex-direction:column;gap:9px;margin-top:14px;"></div>
+
+            <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="btnSubmitAnswer" class="btn btn-emerald" onclick="submitCurrentAnswer()">
+                Submit Answer
+              </button>
+              <button type="button" id="btnNextQuestion" class="btn btn-primary hidden" onclick="goToNextQuestion()">
+                Next Question →
+              </button>
+            </div>
+
+            <div id="qFeedbackBox" class="hidden" style="margin-top:12px;padding:11px 13px;border-radius:12px;font-size:12.5px;line-height:1.45;"></div>
+          </div>
+
+          <!-- Final Student Summary Card (After 20/20 or Host End Quiz) -->
+          <div id="studentFinishedCard" class="hidden" style="text-align:center;padding:12px 6px;">
+            <div class="pill pill-emerald" style="margin-bottom:8px;">QUIZ SUBMISSION COMPLETE</div>
+            <h3 style="font-size:20px;font-weight:900;color:#fff;">Great Job on C Programming!</h3>
+            <p style="font-size:12.5px;color:var(--text-dim);margin-top:4px;">
+              Your answers, speed efficiency, and anti-cheat status are live on the leaderboard.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;">
+              <div style="padding:10px;border-radius:12px;background:rgba(2,6,23,0.7);border:1px solid var(--border);">
+                <div style="font-size:10px;color:var(--text-dim);">FINAL SCORE</div>
+                <div id="summaryFinalScore" class="font-mono" style="font-size:18px;font-weight:900;color:var(--cyan-bright);">0</div>
+              </div>
+              <div style="padding:10px;border-radius:12px;background:rgba(2,6,23,0.7);border:1px solid var(--border);">
+                <div style="font-size:10px;color:var(--text-dim);">ACCURACY</div>
+                <div id="summaryAccuracy" class="font-mono" style="font-size:18px;font-weight:900;color:var(--emerald);">0%</div>
+              </div>
+              <div style="padding:10px;border-radius:12px;background:rgba(2,6,23,0.7);border:1px solid var(--border);">
+                <div style="font-size:10px;color:var(--text-dim);">LIVE RANK</div>
+                <div id="summaryRank" class="font-mono" style="font-size:18px;font-weight:900;color:var(--amber);">#—</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="switchStudentTab('leaderboard')">
+              View Live Leaderboard Rankings
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW B: LIVE LEADERBOARD INSIDE STUDENT ROOM -->
+        <div id="studentLeaderboardPane" class="panel hidden" style="padding:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <div>
+              <div style="font-size:15px;font-weight:900;color:#fff;">Live Classroom Leaderboard</div>
+              <div style="font-size:11.5px;color:var(--text-dim);">Real-time rankings across up to 100 students</div>
+            </div>
+            <span id="studentLbTotalPill" class="pill pill-cyan font-mono">0 PLAYERS</span>
+          </div>
+
+          <div class="leaderboard-wrap" style="max-height:440px;">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Student</th>
+                  <th>Solved</th>
+                  <th>Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentLeaderboardBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- =======================================================================
+       APPLICATION SCRIPT: CONFIG, 20 C MCQS, PURE-JS QR, SYNC & ANTI-CHEAT
+       ======================================================================= -->
+  <script>
+    "use strict";
+
+    /* -----------------------------------------------------------------------
+       1. EDITABLE CONFIGURATION (EASY TO CUSTOMIZE FOR CLASSROOM / CLOUD)
+       ----------------------------------------------------------------------- */
+    const EDITABLE_CONFIG = {
+      collegeName: "College of Computer Science Information Technology",
+      presenterHostText: "Presented and Created by Arjun Ramesh Kale",
+      presenterStudentHighlight: "Presented and created by Arjun Ramesh Kale",
+      instagramHandle: "@arjux.exe",
+      defaultRoomCode: "COCSIT-C20",
+      maxCapacity: 100,
+      baseMarksPerCorrect: 10,
+      maxSpeedBonusPerCorrect: 5,
+      // Optional override URL for QR code when hosting on LAN IP or HTTPS domain:
+      // e.g. "http://192.168.1.42:5500/c_byte_arena.html" or "https://yourdomain.github.io/c_byte_arena.html"
+      qrBaseUrl: "",
+      // Optional Firebase Realtime Database root URL (without trailing slash) for cross-device 100-student sync:
+      // e.g. "https://your-project-default-rtdb.firebaseio.com"
+      firebaseDbUrl: "",
+      // Optional custom JSON endpoint supporting GET & PUT at `${cloudSyncUrl}/${roomCode}`
+      cloudSyncUrl: ""
+    };
+
+    /* -----------------------------------------------------------------------
+       2. 20 BASIC C PROGRAMMING MULTIPLE CHOICE QUESTIONS
+       ----------------------------------------------------------------------- */
+    const C_QUESTIONS = [
+      {
+        id: 1,
+        topic: "Header Files & I/O",
+        prompt: "Which header file is required to use standard input/output functions like printf() and scanf() in C?",
+        code: null,
+        options: ["#include <stdlib.h>", "#include <stdio.h>", "#include <string.h>", "#include <math.h>"],
+        answer: 1,
+        explanation: "<stdio.h> stands for Standard Input/Output header and declares printf(), scanf(), getchar(), etc."
+      },
+      {
+        id: 2,
+        topic: "Entry Point",
+        prompt: "Every standard C program begins execution from which function?",
+        code: null,
+        options: ["start()", "program()", "main()", "init()"],
+        answer: 2,
+        explanation: "The operating system invokes main() as the entry point of a hosted C program."
+      },
+      {
+        id: 3,
+        topic: "Format Specifiers",
+        prompt: "What output does this C snippet print?",
+        code: "int x = 25;\nprintf(\"%d\", x);",
+        options: ["%d", "x", "25", "Garbage value"],
+        answer: 2,
+        explanation: "%d is the format specifier for a signed decimal integer, printing 25."
+      },
+      {
+        id: 4,
+        topic: "Comments",
+        prompt: "How do you write a single-line comment in modern C (C99/C11/C17)?",
+        code: null,
+        options: ["/* comment */", "// comment", "# comment", "-- comment"],
+        answer: 1,
+        explanation: "// starts a single-line comment extending to the end of the line; /* ... */ is multi-line."
+      },
+      {
+        id: 5,
+        topic: "Integer Division",
+        prompt: "What is the value of result in this C code?",
+        code: "int result = 7 / 2;\nprintf(\"%d\", result);",
+        options: ["3.5", "3", "4", "0"],
+        answer: 1,
+        explanation: "Both 7 and 2 are int literals, so integer division truncates the fractional part to 3."
+      },
+      {
+        id: 6,
+        topic: "Modulo Operator",
+        prompt: "What does the % (modulo) operator return when evaluating 17 % 5?",
+        code: null,
+        options: ["3", "2", "3.4", "5"],
+        answer: 1,
+        explanation: "17 divided by 5 gives quotient 3 and remainder 2."
+      },
+      {
+        id: 7,
+        topic: "Pre vs Post Increment",
+        prompt: "What is printed by the following C code?",
+        code: "int a = 5;\nprintf(\"%d\", ++a);",
+        options: ["5", "6", "4", "Compiler Error"],
+        answer: 1,
+        explanation: "++a is pre-increment: a becomes 6 first, and then 6 is passed to printf()."
+      },
+      {
+        id: 8,
+        topic: "Post-Increment",
+        prompt: "What is printed by this C snippet?",
+        code: "int a = 5;\nprintf(\"%d\", a++);",
+        options: ["6", "5", "7", "0"],
+        answer: 1,
+        explanation: "a++ is post-increment: it evaluates to the old value (5) first, then increments a to 6."
+      },
+      {
+        id: 9,
+        topic: "Escape Sequences",
+        prompt: "Which escape sequence moves the cursor to a new line in console output?",
+        code: null,
+        options: ["\\t", "\\n", "\\r", "\\b"],
+        answer: 1,
+        explanation: "\\n represents the newline character."
+      },
+      {
+        id: 10,
+        topic: "Address-Of Operator",
+        prompt: "In scanf(\"%d\", &num); what does the & operator provide?",
+        code: null,
+        options: ["Value of num", "Data type of num", "Memory address of num", "Size of num"],
+        answer: 2,
+        explanation: "&num gives the memory address of variable num so scanf() can store input there."
+      },
+      {
+        id: 11,
+        topic: "Character Constants",
+        prompt: "Which of the following is a valid character literal in C?",
+        code: null,
+        options: ["\"A\"", "'A'", "A", "char('A')"],
+        answer: 1,
+        explanation: "Character literals use single quotes ('A'), whereas double quotes (\"A\") create a string literal."
+      },
+      {
+        id: 12,
+        topic: "Logical AND",
+        prompt: "What is the result of (10 > 5) && (3 > 8) in C?",
+        code: null,
+        options: ["1 (true)", "0 (false)", "true", "-1"],
+        answer: 1,
+        explanation: "Relational/logical expressions in C evaluate to 1 for true and 0 for false; true && false is 0."
+      },
+      {
+        id: 13,
+        topic: "Conditional Branching",
+        prompt: "What does this code print?",
+        code: "int n = 10;\nif (n % 2 == 0)\n  printf(\"Even\");\nelse\n  printf(\"Odd\");",
+        options: ["Odd", "Even", "10", "Error"],
+        answer: 1,
+        explanation: "10 % 2 equals 0, so the if condition is true and \"Even\" is printed."
+      },
+      {
+        id: 14,
+        topic: "Switch Statement",
+        prompt: "Why is the break keyword commonly used inside switch cases in C?",
+        code: null,
+        options: [
+          "To terminate the entire program",
+          "To prevent fall-through into subsequent cases",
+          "To skip the default label",
+          "To declare variables"
+        ],
+        answer: 1,
+        explanation: "Without break, execution 'falls through' into the next case block."
+      },
+      {
+        id: 15,
+        topic: "For Loop",
+        prompt: "How many times does this for loop execute?",
+        code: "for (int i = 0; i < 4; i++) {\n  printf(\"%d \", i);\n}",
+        options: ["3 times", "4 times", "5 times", "Infinite times"],
+        answer: 1,
+        explanation: "i takes values 0, 1, 2, and 3 (4 iterations total) before stopping at i = 4."
+      },
+      {
+        id: 16,
+        topic: "Do-While Loop",
+        prompt: "What is a key characteristic of a do-while loop compared to a while loop?",
+        code: null,
+        options: [
+          "It never checks conditions",
+          "Its body executes at least once even if condition is false",
+          "It only works with floats",
+          "It requires a goto statement"
+        ],
+        answer: 1,
+        explanation: "do-while tests the loop condition after executing the body, guaranteeing at least one run."
+      },
+      {
+        id: 17,
+        topic: "Arrays Indexing",
+        prompt: "What is printed by this array code?",
+        code: "int arr[3] = {10, 20, 30};\nprintf(\"%d\", arr[1]);",
+        options: ["10", "20", "30", "Error"],
+        answer: 1,
+        explanation: "C arrays are 0-indexed: arr[0] is 10, arr[1] is 20, and arr[2] is 30."
+      },
+      {
+        id: 18,
+        topic: "sizeof Operator",
+        prompt: "What does sizeof(char) evaluate to in C?",
+        code: null,
+        options: ["Always 1 byte", "Always 2 bytes", "Always 4 bytes", "Depends on compiler"],
+        answer: 0,
+        explanation: "By C standard definition, sizeof(char) is always 1 byte (1 addressable unit)."
+      },
+      {
+        id: 19,
+        topic: "Equality vs Assignment",
+        prompt: "Which operator checks equality between two values in C?",
+        code: null,
+        options: ["=", "==", "===", "!="],
+        answer: 1,
+        explanation: "= assigns a value, while == tests whether two operands are equal."
+      },
+      {
+        id: 20,
+        topic: "Function Return",
+        prompt: "In int main(void), what does returning 0 typically indicate to the host environment?",
+        code: "return 0;",
+        options: ["Syntax error", "Successful program execution", "Segmentation fault", "Infinite loop"],
+        answer: 1,
+        explanation: "Returning 0 from main() conventionally signals successful execution without errors."
+      }
+    ];
+
+    /* -----------------------------------------------------------------------
+       3. PURE-JAVASCRIPT QR CODE GENERATOR (VERSION 2-L / 25x25 MATRIX)
+       Zero external network/CDN dependencies — works offline & in strict labs.
+       ----------------------------------------------------------------------- */
+    const PureQR = (function () {
+      const GF_EXP = new Array(512);
+      const GF_LOG = new Array(256);
+      (function initGF() {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) {
+          GF_EXP[i] = GF_EXP[i - 255];
+        }
+      })();
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[(GF_LOG[a] + GF_LOG[b]) % 255];
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = GF_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGeneratorPoly(ecLen);
+        const msg = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = msg[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              msg[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return msg.slice(data.length);
+      }
+
+      function toUtf8Bytes(str) {
+        const bytes = [];
+        for (let i = 0; i < str.length; i++) {
+          let code = str.charCodeAt(i);
+          if (code < 0x80) {
+            bytes.push(code);
+          } else if (code < 0x800) {
+            bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
+            const next = str.charCodeAt(++i);
+            const cp = 0x10000 + (((code & 0x3ff) << 10) | (next & 0x3ff));
+            bytes.push(
+              0xf0 | (cp >> 18),
+              0x80 | ((cp >> 12) & 0x3f),
+              0x80 | ((cp >> 6) & 0x3f),
+              0x80 | (cp & 0x3f)
+            );
+          } else {
+            bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+          }
+        }
+        return bytes;
+      }
+
+      // Version 2-L: 25x25 modules, 34 data codewords + 10 EC codewords = 44 total bytes
+      function buildMatrix(text) {
+        const size = 25;
+        const dataCapacity = 34;
+        const ecLen = 10;
+
+        let rawBytes = toUtf8Bytes(text || "COCSIT-C20");
+        if (rawBytes.length > dataCapacity - 3) {
+          rawBytes = rawBytes.slice(0, dataCapacity - 3);
+        }
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) {
+            bits.push((val >> i) & 1);
+          }
+        };
+
+        // Mode indicator: 0100 (Byte mode), character count (8 bits for V2)
+        pushBits(0b0100, 4);
+        pushBits(rawBytes.length, 8);
+        for (const b of rawBytes) pushBits(b, 8);
+
+        const maxBits = dataCapacity * 8;
+        const terminatorLen = Math.min(4, maxBits - bits.length);
+        pushBits(0, terminatorLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | (bits[i + j] || 0);
+          dataBytes.push(byte);
+        }
+
+        const padBytes = [0xec, 0x11];
+        let padIdx = 0;
+        while (dataBytes.length < dataCapacity) {
+          dataBytes.push(padBytes[padIdx % 2]);
+          padIdx++;
+        }
+
+        const ecBytes = rsEncode(dataBytes, ecLen);
+        const fullBytes = dataBytes.concat(ecBytes);
+
+        const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+        const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function placeFinder(top, left) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = top + r;
+              const cc = left + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              matrix[rr][cc] = inBox && (border || center);
+              reserved[rr][cc] = true;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        // Alignment pattern at (18, 18) for Version 2
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const rr = 18 + r;
+            const cc = 18 + c;
+            const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            matrix[rr][cc] = dark;
+            reserved[rr][cc] = true;
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          const val = i % 2 === 0;
+          if (!reserved[6][i]) {
+            matrix[6][i] = val;
+            reserved[6][i] = true;
+          }
+          if (!reserved[i][6]) {
+            matrix[i][6] = val;
+            reserved[i][6] = true;
+          }
+        }
+
+        // Dark module at (4*2 + 9, 8) = (17, 8)
+        matrix[17][8] = true;
+        reserved[17][8] = true;
+
+        // Reserve format info areas
+        for (let i = 0; i < 9; i++) {
+          if (i < size) {
+            reserved[8][i] = true;
+            reserved[i][8] = true;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          reserved[8][size - 1 - i] = true;
+          reserved[size - 1 - i][8] = true;
+        }
+
+        // Data placement zigzag upwards/downwards
+        let bitCursor = 0;
+        const totalBits = fullBytes.length * 8;
+        let upward = true;
+
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let count = 0; count < size; count++) {
+            const row = upward ? size - 1 - count : count;
+            for (let cOffset = 0; cOffset <= 1; cOffset++) {
+              const targetCol = col - cOffset;
+              if (!reserved[row][targetCol]) {
+                let bit = 0;
+                if (bitCursor < totalBits) {
+                  const bIdx = bitCursor >> 3;
+                  const shift = 7 - (bitCursor & 7);
+                  bit = (fullBytes[bIdx] >> shift) & 1;
+                  bitCursor++;
+                }
+                matrix[row][targetCol] = bit === 1;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        // Apply mask 0: (row + col) % 2 === 0
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!reserved[r][c] && (r + c) % 2 === 0) {
+              matrix[r][c] = !matrix[r][c];
+            }
+          }
+        }
+
+        // Format info for EC Level L (01) and Mask 0 (000) -> 01000 -> BCH 15-bit: 0x77c0
+        const fmtBits = 0x77c0;
+        const getFmtBit = (idx) => ((fmtBits >> (14 - idx)) & 1) === 1;
+
+        for (let i = 0; i <= 5; i++) matrix[8][i] = getFmtBit(i);
+        matrix[8][7] = getFmtBit(6);
+        matrix[8][8] = getFmtBit(7);
+        matrix[7][8] = getFmtBit(8);
+        for (let i = 9; i < 15; i++) matrix[14 - i][8] = getFmtBit(i);
+
+        for (let i = 0; i < 8; i++) matrix[size - 1 - i][8] = getFmtBit(i);
+        for (let i = 8; i < 15; i++) matrix[8][size - 15 + i] = getFmtBit(i);
+
+        return matrix;
+      }
+
+      function renderToCanvas(canvas, text) {
+        if (!canvas || typeof canvas.getContext !== "function") return;
+        const ctx = canvas.getContext("2d");
+        const matrix = buildMatrix(text);
+        const count = matrix.length;
+        const pad = 12;
+        const drawSize = Math.min(canvas.width, canvas.height) - pad * 2;
+        const cell = Math.max(2, Math.floor(drawSize / count));
+        const totalPx = cell * count;
+        const offset = Math.floor((Math.min(canvas.width, canvas.height) - totalPx) / 2);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#060b16";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+            }
+          }
+        }
+      }
+
+      return { renderToCanvas };
+    })();
+
+    /* -----------------------------------------------------------------------
+       4. ROLE DETECTION & STATE MANAGEMENT (UP TO 100 CONCURRENT STUDENTS)
+       ----------------------------------------------------------------------- */
+    const urlParams = new URLSearchParams(window.location.search);
+    const isStudentMode =
+      urlParams.get("role") === "student" ||
+      urlParams.get("mode") === "student" ||
+      Boolean(urlParams.get("join"));
+
+    const STORAGE_PREFIX = "CBYTE_ARENA_V2_";
+    const channel = typeof window.BroadcastChannel === "function"
+      ? new BroadcastChannel("cbyte_arena_100_channel")
+      : null;
+
+    let currentRoomCode = sanitizeRoomCode(
+      urlParams.get("room") || urlParams.get("join") || EDITABLE_CONFIG.defaultRoomCode
+    );
+
+    let roomState = createFreshRoomState(currentRoomCode);
+    let showFlaggedOnly = false;
+    let lastSyncPushTime = 0;
+    let pendingSyncTimer = null;
+
+    // Student local session state
+    let myStudentId = null;
+    let myStudentName = "";
+    let myStudentRoll = "";
+    let currentQIndex = 0;
+    let questionStartTime = performance.now();
+    let selectedOptionIndex = null;
+    let currentQSubmitted = false;
+    let myAnsweredMap = {}; // qIndex -> { selected, correct, pointsEarned, timeSec }
+    let myAlerts = [];
+
+    function sanitizeRoomCode(raw) {
+      const cleaned = String(raw || "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9-]/g, "")
+        .slice(0, 16);
+      return cleaned || EDITABLE_CONFIG.defaultRoomCode;
+    }
+
+    function createFreshRoomState(code) {
+      return {
+        roomCode: sanitizeRoomCode(code),
+        status: "LOBBY", // LOBBY | ACTIVE | ENDED
+        startedAt: null,
+        updatedAt: Date.now(),
+        students: {} // studentId -> { id, name, roll, joinedAt, lastActive, answeredCount, correctCount, totalAnswerTimeSec, score, speedEfficiency, alerts: [] }
+      };
+    }
+
+    function roomStorageKey(code) {
+      return `${STORAGE_PREFIX}ROOM_${sanitizeRoomCode(code)}`;
+    }
+
+    function safeParseJSON(raw, fallback) {
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function loadLocalRoom(code) {
+      try {
+        const parsed = safeParseJSON(localStorage.getItem(roomStorageKey(code)), null);
+        if (parsed && typeof parsed === "object" && parsed.students) {
+          parsed.roomCode = sanitizeRoomCode(code);
+          return parsed;
+        }
+      } catch (_) {}
+      return createFreshRoomState(code);
+    }
+
+    function saveLocalRoom(stateObj) {
+      stateObj.updatedAt = Date.now();
+      try {
+        localStorage.setItem(roomStorageKey(stateObj.roomCode), JSON.stringify(stateObj));
+      } catch (_) {}
+    }
+
+    function scheduleBroadcastAndCloudSync() {
+      saveLocalRoom(roomState);
+
+      if (channel) {
+        try {
+          channel.postMessage({ type: "ROOM_SYNC", state: roomState });
+        } catch (_) {}
+      }
+
+      const now = Date.now();
+      const elapsed = now - lastSyncPushTime;
+      if (elapsed >= 120) {
+        lastSyncPushTime = now;
+        pushToCloudEndpoint(roomState);
+      } else if (!pendingSyncTimer) {
+        pendingSyncTimer = setTimeout(() => {
+          pendingSyncTimer = null;
+          lastSyncPushTime = Date.now();
+          pushToCloudEndpoint(roomState);
+        }, 120 - elapsed);
+      }
+    }
+
+    function getCloudUrlForRoom(code) {
+      const cleanCode = encodeURIComponent(sanitizeRoomCode(code));
+      if (EDITABLE_CONFIG.firebaseDbUrl) {
+        const base = EDITABLE_CONFIG.firebaseDbUrl.trim().replace(/\/+$/, "");
+        return `${base}/cbyte_rooms/${cleanCode}.json`;
+      }
+      if (EDITABLE_CONFIG.cloudSyncUrl) {
+        const base = EDITABLE_CONFIG.cloudSyncUrl.trim().replace(/\/+$/, "");
+        return `${base}/${cleanCode}`;
+      }
+      return null;
+    }
+
+    function pushToCloudEndpoint(stateObj) {
+      const endpoint = getCloudUrlForRoom(stateObj.roomCode);
+      if (!endpoint || typeof window.fetch !== "function") return;
+
+      fetch(endpoint, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(stateObj)
+      }).catch(() => {});
+    }
+
+    function pullFromCloudEndpoint() {
+      const endpoint = getCloudUrlForRoom(roomState.roomCode);
+      if (!endpoint || typeof window.fetch !== "function") return;
+
+      fetch(endpoint, { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((remote) => {
+          if (remote && typeof remote === "object" && remote.students) {
+            if ((remote.updatedAt || 0) > (roomState.updatedAt || 0)) {
+              roomState = remote;
+              saveLocalRoom(roomState);
+              refreshActiveUI();
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    // Listen to BroadcastChannel & cross-tab storage events
+    if (channel) {
+      channel.onmessage = (event) => {
+        const msg = event && event.data;
+        if (msg && msg.type === "ROOM_SYNC" && msg.state && msg.state.roomCode === roomState.roomCode) {
+          if ((msg.state.updatedAt || 0) >= (roomState.updatedAt || 0)) {
+            roomState = msg.state;
+            saveLocalRoom(roomState);
+            refreshActiveUI();
+          }
+        }
+      };
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === roomStorageKey(roomState.roomCode) && event.newValue) {
+        const incoming = safeParseJSON(event.newValue, null);
+        if (incoming && (incoming.updatedAt || 0) >= (roomState.updatedAt || 0)) {
+          roomState = incoming;
+          refreshActiveUI();
+        }
+      }
+    });
+
+    /* -----------------------------------------------------------------------
+       5. RANKING CALCULATION (ACCURACY + SPEED EFFICIENCY FOR UP TO 100)
+       ----------------------------------------------------------------------- */
+    function getRankedStudents() {
+      const list = Object.values(roomState.students || {}).slice(0, EDITABLE_CONFIG.maxCapacity);
+
+      list.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.correctCount !== a.correctCount) return b.correctCount - a.correctCount;
+        if (b.speedEfficiency !== a.speedEfficiency) return b.speedEfficiency - a.speedEfficiency;
+        if (b.answeredCount !== a.answeredCount) return b.answeredCount - a.answeredCount;
+        return (a.joinedAt || 0) - (b.joinedAt || 0);
+      });
+
+      return list.map((s, idx) => ({
+        ...s,
+        rank: idx + 1,
+        accuracyPct: s.answeredCount > 0 ? Math.round((s.correctCount / s.answeredCount) * 100) : 0
+      }));
+    }
+
+    function computeSpeedEfficiency(correctCount, totalAnswerTimeSec) {
+      if (!correctCount || correctCount <= 0) return 0;
+      const avgSec = Math.max(0.5, (totalAnswerTimeSec || 5) / correctCount);
+      // Faster average answer time (<2s -> ~100%, 15s+ -> lower)
+      const eff = Math.max(10, Math.min(100, Math.round(105 - avgSec * 5)));
+      return eff;
+    }
+
+    /* -----------------------------------------------------------------------
+       6. BRANDING & INSTAGRAM HANDLE MANAGEMENT
+       ----------------------------------------------------------------------- */
+    function applyBranding() {
+      let savedInsta = "";
+      try {
+        savedInsta = localStorage.getItem(`${STORAGE_PREFIX}INSTA_HANDLE`) || "";
+      } catch (_) {}
+
+      const handle = formatInsta(savedInsta || EDITABLE_CONFIG.instagramHandle);
+      EDITABLE_CONFIG.instagramHandle = handle;
+
+      document.getElementById("headerCollegeTitle").textContent = EDITABLE_CONFIG.collegeName;
+      document.getElementById("headerPresenterLine").textContent =
+        `${EDITABLE_CONFIG.presenterHostText} • C-BYTE ARENA (${EDITABLE_CONFIG.maxCapacity} Seats)`;
+
+      document.getElementById("instaHandleDisplay").textContent = handle;
+      document.getElementById("studentInstaBadge").textContent = handle;
+      document.getElementById("studentCreatorHighlightText").textContent =
+        EDITABLE_CONFIG.presenterStudentHighlight;
+
+      // In Student Mode, hide the "Edit" button on Instagram handle to enforce strict student isolation
+      const editBtn = document.getElementById("instaEditBtn");
+      if (editBtn) {
+        editBtn.classList.toggle("hidden", isStudentMode);
+      }
+
+      const hasCloud = Boolean(getCloudUrlForRoom(roomState.roomCode));
+      const syncPill = document.getElementById("syncModePill");
+      if (syncPill) {
+        syncPill.textContent = hasCloud ? "SYNC: LIVE CLOUD" : "SYNC: LOCAL MULTI-TAB";
+        syncPill.className = hasCloud ? "pill pill-emerald font-mono" : "pill pill-cyan font-mono";
+      }
+    }
+
+    function formatInsta(val) {
+      const trimmed = String(val || "").trim();
+      if (!trimmed) return "@arjux.exe";
+      return trimmed.startsWith("@") ? trimmed : `@${trimmed}`;
+    }
+
+    function editInstagramHandle() {
+      if (isStudentMode) return;
+      const next = window.prompt("Enter Instagram handle:", EDITABLE_CONFIG.instagramHandle);
+      if (next === null) return;
+      const formatted = formatInsta(next);
+      EDITABLE_CONFIG.instagramHandle = formatted;
+      try {
+        localStorage.setItem(`${STORAGE_PREFIX}INSTA_HANDLE`, formatted);
+      } catch (_) {}
+      applyBranding();
+      showToast(`Instagram updated to ${formatted}`, "success");
+    }
+
+    /* -----------------------------------------------------------------------
+       7. HOST ACTIONS & RENDERING (PODIUM + 100-STUDENT LEADERBOARD)
+       ----------------------------------------------------------------------- */
+    function buildStudentJoinUrl(code) {
+      let baseUrl;
+      const override = (EDITABLE_CONFIG.qrBaseUrl || "").trim();
+      if (override) {
+        try {
+          const u = new URL(override);
+          u.search = "";
+          u.hash = "";
+          baseUrl = u.toString();
+        } catch (_) {
+          baseUrl = override.split("?")[0].split("#")[0];
+        }
+      } else {
+        baseUrl = `${window.location.origin}${window.location.pathname}`;
+        if (!window.location.origin || window.location.origin === "null") {
+          baseUrl = window.location.href.split("?")[0].split("#")[0];
+        }
+      }
+
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      return `${baseUrl}${sep}role=student&room=${encodeURIComponent(sanitizeRoomCode(code))}`;
+    }
+
+    function updateBaseUrlOverride(val) {
+      EDITABLE_CONFIG.qrBaseUrl = String(val || "").trim();
+      try {
+        localStorage.setItem(`${STORAGE_PREFIX}QR_BASE_URL`, EDITABLE_CONFIG.qrBaseUrl);
+      } catch (_) {}
+      renderHostLobby();
+    }
+
+    function refreshQRAndLink() {
+      const joinUrl = buildStudentJoinUrl(roomState.roomCode);
+      const input = document.getElementById("studentJoinUrlInput");
+      if (input) input.value = joinUrl;
+
+      const qrCanvas = document.getElementById("qrCanvas");
+      PureQR.renderToCanvas(qrCanvas, joinUrl);
+
+      const hintEl = document.getElementById("qrReachabilityHint");
+      if (hintEl) {
+        const isFile = window.location.protocol === "file:";
+        const isLocalhost =
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname === "::1";
+        const hasOverride = Boolean((EDITABLE_CONFIG.qrBaseUrl || "").trim());
+
+        if (isFile && !hasOverride) {
+          hintEl.textContent =
+            "Note: Opened via file://. Separate phones cannot scan file:// URLs—host on a local HTTP server (LAN IP) or HTTPS URL above for multi-phone QR access.";
+        } else if (isLocalhost && !hasOverride) {
+          hintEl.textContent =
+            "Note: Running on localhost. To scan from other phones on the same Wi-Fi, enter your PC LAN IP URL above (e.g. http://192.168.1.10:5500/c_byte_arena.html).";
+        } else {
+          hintEl.textContent = "Ready: QR encodes Student Quiz & Live Leaderboard link for room " + roomState.roomCode + ".";
+        }
+      }
+    }
+
+    function copyStudentLink() {
+      const joinUrl = buildStudentJoinUrl(roomState.roomCode);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(joinUrl).then(
+          () => showToast("Student link copied to clipboard!", "success"),
+          () => fallbackCopy(joinUrl)
+        );
+      } else {
+        fallbackCopy(joinUrl);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Student link copied!", "success");
+      } catch (_) {
+        showToast("Copy link from the input box.", "info");
+      }
+      document.body.removeChild(temp);
+    }
+
+    function openStudentRoomTab() {
+      const joinUrl = buildStudentJoinUrl(roomState.roomCode);
+      window.open(joinUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function newRoomCode() {
+      const rand = Math.floor(100 + Math.random() * 899);
+      const nextCode = `COCSIT-${rand}`;
+      currentRoomCode = nextCode;
+      roomState = createFreshRoomState(nextCode);
+      scheduleBroadcastAndCloudSync();
+      renderHostView();
+      showToast(`Created new room ${nextCode}`, "success");
+    }
+
+    function hostStartQuiz() {
+      roomState.status = "ACTIVE";
+      if (!roomState.startedAt) roomState.startedAt = Date.now();
+      scheduleBroadcastAndCloudSync();
+      renderHostView();
+      showToast("Quiz STARTED for all 100 seats!", "success");
+    }
+
+    function hostEndQuiz() {
+      roomState.status = "ENDED";
+      scheduleBroadcastAndCloudSync();
+      renderHostView();
+      showToast("Quiz FINALIZED. Final podium & rankings locked.", "info");
+    }
+
+    function hostResetRoom() {
+      const ok = window.confirm(
+        `Reset room ${roomState.roomCode}? This clears all student scores and anti-cheat logs.`
+      );
+      if (!ok) return;
+      roomState = createFreshRoomState(roomState.roomCode);
+      scheduleBroadcastAndCloudSync();
+      renderHostView();
+      showToast("Room reset for a fresh class!", "info");
+    }
+
+    function simulateStudents(countToAdd) {
+      const sampleNames = [
+        "Aarav Kulkarni", "Sneha Jadhav", "Pratik Shinde", "Vaishnavi Pawar",
+        "Omkar Gaikwad", "Sakshi Patil", "Aditya Deshmukh", "Tanvi Chavan",
+        "Siddharth More", "Neha Sawant", "Yashwant Nikam", "Pooja Suryawanshi",
+        "Harshvardhan Mane", "Rutuja Kadam", "Kunal Bhosale", "Shruti Thorat",
+        "Sanket Joshi", "Ankita Gite", "Tejas Raut", "Pallavi Salunkhe"
+      ];
+      const cheatFlags = [
+        "TAB SWITCH DETECTED",
+        "APP / SCREEN FOCUS LOST (CIRCLE TO SEARCH / SWITCH)",
+        "COPY / CONTEXT ATTEMPT"
+      ];
+
+      let added = 0;
+      const existingCount = Object.keys(roomState.students).length;
+
+      for (let i = 0; i < countToAdd; i++) {
+        if (existingCount + added >= EDITABLE_CONFIG.maxCapacity) {
+          showToast(`Maximum capacity of ${EDITABLE_CONFIG.maxCapacity} students reached.`, "error");
+          break;
+        }
+        const idx = existingCount + added + 1;
+        const id = `sim_${roomState.roomCode}_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+        const name = `${sampleNames[(idx - 1) % sampleNames.length]} #${idx}`;
+        const roll = `BCA-${String(idx).padStart(3, "0")}`;
+        const answered = Math.floor(Math.random() * 21);
+        const correct = answered > 0 ? Math.floor(Math.random() * (answered + 1)) : 0;
+        const avgSec = 2.2 + Math.random() * 9.5;
+        const totalTime = Number((answered * avgSec).toFixed(1));
+        const speedEff = computeSpeedEfficiency(correct, totalTime);
+        const score = correct * EDITABLE_CONFIG.baseMarksPerCorrect + Math.round((speedEff / 100) * correct * EDITABLE_CONFIG.maxSpeedBonusPerCorrect);
+
+        const hasCheat = Math.random() < 0.22;
+        const alerts = hasCheat
+          ? [{
+              tag: cheatFlags[idx % cheatFlags.length],
+              detail: "Simulated classroom anti-cheat log",
+              at: new Date().toLocaleTimeString()
+            }]
+          : [];
+
+        roomState.students[id] = {
+          id,
+          name,
+          roll,
+          joinedAt: Date.now() - (countToAdd - i) * 1000,
+          lastActive: Date.now(),
+          answeredCount: answered,
+          correctCount: correct,
+          totalAnswerTimeSec: totalTime,
+          speedEfficiency: speedEff,
+          score,
+          alerts
+        };
+        added++;
+      }
+
+      scheduleBroadcastAndCloudSync();
+      renderHostView();
+      if (added > 0) {
+        showToast(`Added ${added} simulated students (Total: ${Object.keys(roomState.students).length}/100).`, "success");
+      }
+    }
+
+    function toggleFlaggedFilter() {
+      showFlaggedOnly = !showFlaggedOnly;
+      const btn = document.getElementById("btnFilterFlagged");
+      if (btn) {
+        btn.textContent = `Flagged Only: ${showFlaggedOnly ? "ON" : "OFF"}`;
+        btn.className = showFlaggedOnly ? "btn btn-rose btn-sm" : "btn btn-ghost btn-sm";
+      }
+      renderHostLeaderboard();
+    }
+
+    function renderHostView() {
+      renderHostLobby();
+      renderPodium();
+      renderHostLeaderboard();
+    }
+
+    function renderHostLobby() {
+      document.getElementById("hostRoomCode").textContent = roomState.roomCode;
+      const count = Object.keys(roomState.students || {}).length;
+      document.getElementById("hostSeatCounter").textContent = `${count} / ${EDITABLE_CONFIG.maxCapacity}`;
+
+      const statusPill = document.getElementById("roomStatusPill");
+      if (statusPill) {
+        if (roomState.status === "ACTIVE") {
+          statusPill.textContent = "QUIZ LIVE";
+          statusPill.className = "pill pill-emerald font-mono";
+        } else if (roomState.status === "ENDED") {
+          statusPill.textContent = "FINALIZED";
+          statusPill.className = "pill pill-rose font-mono";
+        } else {
+          statusPill.textContent = "LOBBY";
+          statusPill.className = "pill pill-amber font-mono";
+        }
+      }
+
+      refreshQRAndLink();
+    }
+
+    function renderPodium() {
+      const container = document.getElementById("podiumContainer");
+      if (!container) return;
+
+      const ranked = getRankedStudents();
+      const medals = [
+        { rank: 1, label: "1ST PLACE • GOLD", cls: "podium-1", badge: "pill-amber" },
+        { rank: 2, label: "2ND PLACE • SILVER", cls: "podium-2", badge: "pill-cyan" },
+        { rank: 3, label: "3RD PLACE • BRONZE", cls: "podium-3", badge: "pill" }
+      ];
+
+      container.innerHTML = medals
+        .map((m) => {
+          const p = ranked[m.rank - 1];
+          if (!p) {
+            return `
+              <div class="podium-card ${m.cls}">
+                <span class="pill ${m.badge} font-mono">${m.label}</span>
+                <div style="margin-top:10px;font-size:15px;font-weight:800;color:var(--text-dim);">Awaiting Player</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">0 pts • 0/20 solved</div>
+              </div>
+            `;
+          }
+
+          const alertTag = p.alerts && p.alerts.length > 0
+            ? `<div style="margin-top:8px;"><span class="pill pill-rose font-mono">🚨 ${escapeHtml(p.alerts[p.alerts.length - 1].tag)}</span></div>`
+            : `<div style="margin-top:8px;"><span class="pill pill-emerald font-mono">✓ CLEAN RECORD</span></div>`;
+
+          return `
+            <div class="podium-card ${m.cls}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span class="pill ${m.badge} font-mono">${m.label}</span>
+                <span class="font-mono" style="font-size:16px;font-weight:900;color:#fff;">${p.score} PTS</span>
+              </div>
+              <div style="margin-top:10px;font-size:15px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                ${escapeHtml(p.name)}
+              </div>
+              <div style="font-size:11.5px;color:var(--text-dim);margin-top:2px;" class="font-mono">
+                ${escapeHtml(p.roll || "NO-ROLL")} • ${p.answeredCount}/20 Qs • ${p.accuracyPct}% Acc • ${p.speedEfficiency}% Spd
+              </div>
+              ${alertTag}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderHostLeaderboard() {
+      const tbody = document.getElementById("hostLeaderboardBody");
+      if (!tbody) return;
+
+      const query = String(document.getElementById("studentSearchInput")?.value || "")
+        .trim()
+        .toLowerCase();
+
+      const ranked = getRankedStudents();
+      document.getElementById("leaderboardCountLabel").textContent = `${ranked.length}/${EDITABLE_CONFIG.maxCapacity}`;
+
+      const filtered = ranked.filter((s) => {
+        const hasAlert = Array.isArray(s.alerts) && s.alerts.length > 0;
+        if (showFlaggedOnly && !hasAlert) return false;
+        if (!query) return true;
+        return (
+          String(s.name || "").toLowerCase().includes(query) ||
+          String(s.roll || "").toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center;padding:24px;color:var(--text-dim);">
+              ${ranked.length === 0 ? "No students joined yet. Scan the QR code or open the Student Link." : "No matching students found."}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((s) => {
+          const alerts = Array.isArray(s.alerts) ? s.alerts : [];
+          const isFlagged = alerts.length > 0;
+          const latestAlert = isFlagged ? alerts[alerts.length - 1] : null;
+          const rankPrefix = s.rank === 1 ? "🥇 " : s.rank === 2 ? "🥈 " : s.rank === 3 ? "🥉 " : "";
+
+          return `
+            <tr class="${isFlagged ? "flagged-row" : ""}">
+              <td class="font-mono" style="font-weight:800;color:${s.rank <= 3 ? "var(--amber)" : "#fff"};">
+                ${rankPrefix}#${s.rank}
+              </td>
+              <td>
+                <div style="font-weight:800;color:#fff;">${escapeHtml(s.name)}</div>
+                <div class="font-mono" style="font-size:11px;color:var(--text-dim);">${escapeHtml(s.roll || "—")}</div>
+              </td>
+              <td class="font-mono" style="font-weight:700;color:var(--emerald);">${s.answeredCount}/20</td>
+              <td class="font-mono" style="font-weight:700;">${s.accuracyPct}%</td>
+              <td class="font-mono" style="font-weight:700;color:var(--cyan);">${s.speedEfficiency}%</td>
+              <td class="font-mono" style="font-weight:900;color:#fff;font-size:14px;">${s.score}</td>
+              <td>
+                ${
+                  isFlagged
+                    ? `<span class="pill pill-rose font-mono">🚨 ${escapeHtml(latestAlert.tag)} (${alerts.length})</span>`
+                    : `<span class="pill pill-emerald font-mono">CLEAN</span>`
+                }
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    /* -----------------------------------------------------------------------
+       8. STRICT STUDENT QUIZ ROOM LOGIC (20 MCQS + LIVE LEADERBOARD)
+       ----------------------------------------------------------------------- */
+    function studentSessionKey(code) {
+      return `${STORAGE_PREFIX}STUDENT_SESSION_${sanitizeRoomCode(code)}`;
+    }
+
+    function restoreStudentSessionIfExists() {
+      try {
+        const saved = safeParseJSON(sessionStorage.getItem(studentSessionKey(currentRoomCode)), null);
+        if (saved && saved.studentId && roomState.students && roomState.students[saved.studentId]) {
+          myStudentId = saved.studentId;
+          myStudentName = saved.name || "";
+          myStudentRoll = saved.roll || "";
+          currentQIndex = Math.max(0, Math.min(C_QUESTIONS.length - 1, saved.currentQIndex || 0));
+          myAnsweredMap = saved.answeredMap || {};
+          myAlerts = saved.alerts || [];
+          showStudentWorkspace();
+        }
+      } catch (_) {}
+    }
+
+    function persistStudentSession() {
+      if (!myStudentId) return;
+      try {
+        sessionStorage.setItem(
+          studentSessionKey(currentRoomCode),
+          JSON.stringify({
+            studentId: myStudentId,
+            name: myStudentName,
+            roll: myStudentRoll,
+            currentQIndex,
+            answeredMap: myAnsweredMap,
+            alerts: myAlerts
+          })
+        );
+      } catch (_) {}
+    }
+
+    function studentJoinRoom() {
+      const nameInput = document.getElementById("studentNameInput");
+      const rollInput = document.getElementById("studentRollInput");
+      const name = String(nameInput?.value || "").trim();
+      const roll = String(rollInput?.value || "").trim().toUpperCase();
+
+      if (!name) {
+        showToast("Please enter your name to join the quiz.", "error");
+        nameInput?.focus();
+        return;
+      }
+
+      // Reload latest room state first
+      roomState = loadLocalRoom(currentRoomCode);
+      pullFromCloudEndpoint();
+
+      const currentCount = Object.keys(roomState.students || {}).length;
+      if (currentCount >= EDITABLE_CONFIG.maxCapacity) {
+        showToast(`Room full (${EDITABLE_CONFIG.maxCapacity}/${EDITABLE_CONFIG.maxCapacity} seats occupied).`, "error");
+        return;
+      }
+
+      myStudentId = `stu_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      myStudentName = name;
+      myStudentRoll = roll || `SEAT-${currentCount + 1}`;
+      currentQIndex = 0;
+      myAnsweredMap = {};
+      myAlerts = [];
+
+      roomState.students[myStudentId] = {
+        id: myStudentId,
+        name: myStudentName,
+        roll: myStudentRoll,
+        joinedAt: Date.now(),
+        lastActive: Date.now(),
+        answeredCount: 0,
+        correctCount: 0,
+        totalAnswerTimeSec: 0,
+        speedEfficiency: 0,
+        score: 0,
+        alerts: []
+      };
+
+      scheduleBroadcastAndCloudSync();
+      persistStudentSession();
+      showStudentWorkspace();
+      showToast(`Welcome ${myStudentName}! Joined room ${currentRoomCode}.`, "success");
+    }
+
+    function showStudentWorkspace() {
+      document.getElementById("studentJoinCard").classList.add("hidden");
+      document.getElementById("studentWorkspace").classList.remove("hidden");
+      document.getElementById("studentActiveIdentity").textContent = `${myStudentName} (${myStudentRoll})`;
+      questionStartTime = performance.now();
+      renderStudentView();
+    }
+
+    function switchStudentTab(tabName) {
+      const quizPane = document.getElementById("studentQuizPane");
+      const lbPane = document.getElementById("studentLeaderboardPane");
+      const btnQuiz = document.getElementById("tabBtnQuiz");
+      const btnLb = document.getElementById("tabBtnLeaderboard");
+
+      if (tabName === "leaderboard") {
+        quizPane.classList.add("hidden");
+        lbPane.classList.remove("hidden");
+        btnQuiz.className = "btn btn-ghost btn-sm";
+        btnLb.className = "btn btn-primary btn-sm";
+        renderStudentLeaderboard();
+      } else {
+        lbPane.classList.add("hidden");
+        quizPane.classList.remove("hidden");
+        btnQuiz.className = "btn btn-primary btn-sm";
+        btnLb.className = "btn btn-ghost btn-sm";
+        renderQuestionCard();
+      }
+    }
+
+    function renderStudentView() {
+      document.getElementById("studentRoomBadge").textContent = roomState.roomCode;
+
+      const phaseEl = document.getElementById("studentQuizPhaseText");
+      const waitNotice = document.getElementById("studentWaitingNotice");
+
+      if (roomState.status === "ACTIVE") {
+        phaseEl.textContent = "QUIZ IN PROGRESS";
+        phaseEl.style.color = "#6ee7b7";
+        waitNotice.classList.add("hidden");
+      } else if (roomState.status === "ENDED") {
+        phaseEl.textContent = "QUIZ ENDED BY HOST";
+        phaseEl.style.color = "#fda4af";
+        waitNotice.classList.add("hidden");
+      } else {
+        phaseEl.textContent = "LOBBY (READY)";
+        phaseEl.style.color = "#fde68a";
+        waitNotice.classList.remove("hidden");
+      }
+
+      renderStudentAntiCheatBox();
+
+      if (!myStudentId || !roomState.students[myStudentId]) {
+        return;
+      }
+
+      const ranked = getRankedStudents();
+      const me = ranked.find((r) => r.id === myStudentId) || roomState.students[myStudentId];
+      const myRank = me && me.rank ? `#${me.rank}` : "#—";
+
+      document.getElementById("studentScoreStat").textContent = String(me.score || 0);
+      document.getElementById("studentRankStat").textContent = myRank;
+      document.getElementById("studentProgressStat").textContent = `${me.answeredCount || 0}/${C_QUESTIONS.length}`;
+
+      const isFinished =
+        roomState.status === "ENDED" ||
+        Object.keys(myAnsweredMap).length >= C_QUESTIONS.length;
+
+      const qCard = document.getElementById("questionCard");
+      const finCard = document.getElementById("studentFinishedCard");
+
+      if (isFinished) {
+        qCard.classList.add("hidden");
+        finCard.classList.remove("hidden");
+        const acc = me.answeredCount > 0 ? Math.round((me.correctCount / me.answeredCount) * 100) : 0;
+        document.getElementById("summaryFinalScore").textContent = String(me.score || 0);
+        document.getElementById("summaryAccuracy").textContent = `${acc}%`;
+        document.getElementById("summaryRank").textContent = myRank;
+      } else {
+        finCard.classList.add("hidden");
+        qCard.classList.remove("hidden");
+        renderQuestionCard();
+      }
+
+      renderStudentLeaderboard();
+    }
+
+    function renderQuestionCard() {
+      const q = C_QUESTIONS[currentQIndex];
+      if (!q) return;
+
+      const existingAns = myAnsweredMap[currentQIndex];
+      currentQSubmitted = Boolean(existingAns);
+      selectedOptionIndex = existingAns ? existingAns.selected : null;
+      if (!currentQSubmitted) {
+        questionStartTime = performance.now();
+      }
+
+      document.getElementById("qCounterBadge").textContent = `QUESTION ${currentQIndex + 1} / ${C_QUESTIONS.length} • ${q.topic}`;
+      document.getElementById("qTimerBadge").textContent = existingAns
+        ? `SOLVED IN ${existingAns.timeSec.toFixed(1)}s`
+        : "LIVE QUESTION";
+      document.getElementById("qPromptText").textContent = q.prompt;
+
+      const codeEl = document.getElementById("qCodeBlock");
+      if (q.code) {
+        codeEl.textContent = q.code;
+        codeEl.classList.remove("hidden");
+      } else {
+        codeEl.textContent = "";
+        codeEl.classList.add("hidden");
+      }
+
+      const listEl = document.getElementById("qOptionsList");
+      const letters = ["A", "B", "C", "D"];
+
+      listEl.innerHTML = q.options
+        .map((optText, idx) => {
+          let cls = "option-btn";
+          if (currentQSubmitted) {
+            if (idx === q.answer) cls += " correct";
+            else if (idx === selectedOptionIndex && selectedOptionIndex !== q.answer) cls += " wrong";
+          } else if (idx === selectedOptionIndex) {
+            cls += " selected";
+          }
+
+          return `
+            <button
+              type="button"
+              class="${cls}"
+              ${currentQSubmitted ? "disabled" : ""}
+              onclick="selectOption(${idx})"
+            >
+              <span class="font-mono" style="font-weight:900;color:var(--cyan);">${letters[idx]}.</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const submitBtn = document.getElementById("btnSubmitAnswer");
+      const nextBtn = document.getElementById("btnNextQuestion");
+      const fbBox = document.getElementById("qFeedbackBox");
+
+      if (currentQSubmitted) {
+        submitBtn.classList.add("hidden");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent =
+          currentQIndex + 1 >= C_QUESTIONS.length ? "View Final Result →" : "Next Question →";
+
+        fbBox.classList.remove("hidden");
+        if (existingAns.correct) {
+          fbBox.style.background = "rgba(16, 185, 129, 0.14)";
+          fbBox.style.border = "1px solid rgba(16, 185, 129, 0.45)";
+          fbBox.style.color = "#a7f3d0";
+          fbBox.innerHTML = `<strong>✓ Correct (+${existingAns.pointsEarned} pts):</strong> ${escapeHtml(q.explanation)}`;
+        } else {
+          fbBox.style.background = "rgba(244, 63, 94, 0.14)";
+          fbBox.style.border = "1px solid rgba(244, 63, 94, 0.45)";
+          fbBox.style.color = "#fecdd3";
+          fbBox.innerHTML = `<strong>✗ Incorrect (0 pts):</strong> Correct answer is <strong>${letters[q.answer]}</strong>. ${escapeHtml(q.explanation)}`;
+        }
+      } else {
+        submitBtn.classList.remove("hidden");
+        nextBtn.classList.add("hidden");
+        fbBox.classList.add("hidden");
+        fbBox.innerHTML = "";
+      }
+    }
+
+    function selectOption(idx) {
+      if (currentQSubmitted) return;
+      selectedOptionIndex = idx;
+      renderQuestionCard();
+    }
+
+    function submitCurrentAnswer() {
+      if (currentQSubmitted) return;
+      if (selectedOptionIndex === null) {
+        showToast("Please select an option before submitting.", "error");
+        return;
+      }
+
+      const q = C_QUESTIONS[currentQIndex];
+      const elapsedSec = Math.max(0.2, Math.min(120, (performance.now() - questionStartTime) / 1000));
+      const isCorrect = selectedOptionIndex === q.answer;
+
+      // Speed bonus scales from +5 (fast <=2s) down to +1 (slow >=15s) on correct answers
+      let speedBonus = 0;
+      if (isCorrect) {
+        const ratio = Math.max(0, Math.min(1, 1 - (elapsedSec - 2) / 13));
+        speedBonus = 1 + Math.round(ratio * (EDITABLE_CONFIG.maxSpeedBonusPerCorrect - 1));
+      }
+
+      const pointsEarned = isCorrect ? EDITABLE_CONFIG.baseMarksPerCorrect + speedBonus : 0;
+
+      myAnsweredMap[currentQIndex] = {
+        selected: selectedOptionIndex,
+        correct: isCorrect,
+        pointsEarned,
+        timeSec: elapsedSec
+      };
+      currentQSubmitted = true;
+
+      // Recompute student totals cleanly from answered map
+      let answeredCount = 0;
+      let correctCount = 0;
+      let totalTimeSec = 0;
+      let totalScore = 0;
+
+      Object.values(myAnsweredMap).forEach((entry) => {
+        answeredCount++;
+        totalTimeSec += entry.timeSec || 0;
+        if (entry.correct) {
+          correctCount++;
+          totalScore += entry.pointsEarned || 0;
+        }
+      });
+
+      const speedEff = computeSpeedEfficiency(correctCount, totalTimeSec);
+
+      if (!roomState.students[myStudentId]) {
+        roomState.students[myStudentId] = {
+          id: myStudentId,
+          name: myStudentName,
+          roll: myStudentRoll,
+          joinedAt: Date.now(),
+          alerts: myAlerts.slice()
+        };
+      }
+
+      roomState.students[myStudentId].answeredCount = answeredCount;
+      roomState.students[myStudentId].correctCount = correctCount;
+      roomState.students[myStudentId].totalAnswerTimeSec = Number(totalTimeSec.toFixed(2));
+      roomState.students[myStudentId].speedEfficiency = speedEff;
+      roomState.students[myStudentId].score = totalScore;
+      roomState.students[myStudentId].lastActive = Date.now();
+
+      persistStudentSession();
+      scheduleBroadcastAndCloudSync();
+      renderStudentView();
+    }
+
+    function goToNextQuestion() {
+      if (currentQIndex + 1 < C_QUESTIONS.length) {
+        currentQIndex++;
+        selectedOptionIndex = null;
+        currentQSubmitted = false;
+        questionStartTime = performance.now();
+        persistStudentSession();
+        renderStudentView();
+      } else {
+        renderStudentView();
+      }
+    }
+
+    function renderStudentLeaderboard() {
+      const tbody = document.getElementById("studentLeaderboardBody");
+      if (!tbody) return;
+
+      const ranked = getRankedStudents();
+      document.getElementById("studentLbTotalPill").textContent = `${ranked.length}/${EDITABLE_CONFIG.maxCapacity} PLAYERS`;
+
+      if (ranked.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center;padding:20px;color:var(--text-dim);">No players ranked yet.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = ranked
+        .map((s) => {
+          const isMe = s.id === myStudentId;
+          const hasAlert = Array.isArray(s.alerts) && s.alerts.length > 0;
+          const statusBadge = hasAlert
+            ? `<span class="pill pill-rose font-mono">🚨 ${escapeHtml(s.alerts[s.alerts.length - 1].tag)}</span>`
+            : `<span class="pill pill-emerald font-mono">ACTIVE</span>`;
+
+          return `
+            <tr class="${isMe ? "me-row" : hasAlert ? "flagged-row" : ""}">
+              <td class="font-mono" style="font-weight:800;">#${s.rank}</td>
+              <td>
+                <div style="font-weight:800;color:#fff;">
+                  ${escapeHtml(s.name)} ${isMe ? `<span class="pill pill-cyan" style="padding:1px 6px;font-size:10px;">YOU</span>` : ""}
+                </div>
+                <div class="font-mono" style="font-size:10.5px;color:var(--text-dim);">${escapeHtml(s.roll || "")}</div>
+              </td>
+              <td class="font-mono" style="font-weight:700;">${s.answeredCount}/20</td>
+              <td class="font-mono" style="font-weight:900;color:var(--cyan-bright);">${s.score}</td>
+              <td>${statusBadge}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    /* -----------------------------------------------------------------------
+       9. ANTI-CHEATING DETECTION SYSTEM (TAB SWITCH, FOCUS LOSS, COPY)
+       ----------------------------------------------------------------------- */
+    function recordAntiCheatEvent(tag, detail) {
+      if (!isStudentMode || !myStudentId) return;
+
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const alertObj = { tag, detail, at: nowTime };
+      myAlerts.push(alertObj);
+
+      if (roomState.students && roomState.students[myStudentId]) {
+        if (!Array.isArray(roomState.students[myStudentId].alerts)) {
+          roomState.students[myStudentId].alerts = [];
+        }
+        roomState.students[myStudentId].alerts.push(alertObj);
+        roomState.students[myStudentId].lastActive = Date.now();
+      }
+
+      persistStudentSession();
+      scheduleBroadcastAndCloudSync();
+      renderStudentAntiCheatBox();
+      renderStudentLeaderboard();
+      showToast(`🚨 ${tag}`, "error");
+    }
+
+    function renderStudentAntiCheatBox() {
+      const box = document.getElementById("studentAntiCheatBox");
+      if (!box) return;
+
+      if (!myAlerts || myAlerts.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      const latest = myAlerts[myAlerts.length - 1];
+      box.classList.remove("hidden");
+      document.getElementById("studentAlertCountText").textContent = `Red Alerts: ${myAlerts.length}`;
+      document.getElementById("studentLatestAlertReason").textContent =
+        `${latest.tag} (${latest.at}) — ${latest.detail}`;
+    }
+
+    // Track tab switching / minimizing / mobile screen switch
+    let lastAntiCheatTriggerTs = 0;
+    function guardedAntiCheatTrigger(tag, detail) {
+      const now = Date.now();
+      // Debounce rapid duplicate events (e.g., visibilitychange + blur within 400ms)
+      if (now - lastAntiCheatTriggerTs < 450) return;
+      lastAntiCheatTriggerTs = now;
+      recordAntiCheatEvent(tag, detail);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && isStudentMode && myStudentId) {
+        guardedAntiCheatTrigger(
+          "TAB SWITCH DETECTED",
+          "Switched browser tab, minimized window, or left quiz view."
+        );
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (isStudentMode && myStudentId && !document.hidden) {
+        guardedAntiCheatTrigger(
+          "APP / SCREEN FOCUS LOST (CIRCLE TO SEARCH / SWITCH)",
+          "Window lost focus (possible overlay, Circle to Search, or external app switch)."
+        );
+      }
+    });
+
+    document.addEventListener("copy", (e) => {
+      if (isStudentMode && myStudentId) {
+        e.preventDefault();
+        guardedAntiCheatTrigger(
+          "COPY / CONTEXT ATTEMPT",
+          "Attempted to copy question or code text."
+        );
+      }
+    });
+
+    document.addEventListener("contextmenu", (e) => {
+      if (isStudentMode && myStudentId) {
+        e.preventDefault();
+        guardedAntiCheatTrigger(
+          "COPY / CONTEXT ATTEMPT",
+          "Opened right-click / long-press context menu during quiz."
+        );
+      }
+    });
+
+    /* -----------------------------------------------------------------------
+       10. REFRESH DISPATCHER, TOASTS & GLOBAL ERROR BOUNDARIES
+       ----------------------------------------------------------------------- */
+    function refreshActiveUI() {
+      applyBranding();
+      if (isStudentMode) {
+        renderStudentView();
+      } else {
+        renderHostView();
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const stack = document.getElementById("toastStack");
+      if (!stack) return;
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("error", (event) => {
+      showToast(`Recovered runtime notice: ${event.message || "Unexpected error"}`, "error");
+    });
+
+    window.addEventListener("unhandledrejection", (event) => {
+      const reason = event && event.reason ? event.reason.message || String(event.reason) : "Async error";
+      showToast(`Sync notice: ${reason}`, "error");
+    });
+
+    /* -----------------------------------------------------------------------
+       11. BOOTSTRAP INITIALIZATION
+       ----------------------------------------------------------------------- */
+    (function init() {
+      try {
+        const savedBase = localStorage.getItem(`${STORAGE_PREFIX}QR_BASE_URL`);
+        if (savedBase && !EDITABLE_CONFIG.qrBaseUrl) {
+          EDITABLE_CONFIG.qrBaseUrl = savedBase;
+        }
+      } catch (_) {}
+
+      const overrideInput = document.getElementById("baseUrlOverrideInput");
+      if (overrideInput && EDITABLE_CONFIG.qrBaseUrl) {
+        overrideInput.value = EDITABLE_CONFIG.qrBaseUrl;
+      }
+
+      roomState = loadLocalRoom(currentRoomCode);
+      applyBranding();
+
+      if (isStudentMode) {
+        document.getElementById("studentView").classList.remove("hidden");
+        document.getElementById("hostView").classList.add("hidden");
+        restoreStudentSessionIfExists();
+        renderStudentView();
+      } else {
+        document.getElementById("hostView").classList.remove("hidden");
+        document.getElementById("studentView").classList.add("hidden");
+        renderHostView();
+      }
+
+      // Periodic sync pull (if cloud endpoint is configured) & live timer tick
+      setInterval(() => {
+        pullFromCloudEndpoint();
+        if (isStudentMode && myStudentId && !currentQSubmitted && !document.getElementById("studentQuizPane").classList.contains("hidden")) {
+          const sec = ((performance.now() - questionStartTime) / 1000).toFixed(1);
+          const badge = document.getElementById("qTimerBadge");
+          if (badge) badge.textContent = `ELAPSED: ${sec}s`;
+        }
+      }, 900);
+    })();
+  </script>
+</body>
+</html>
